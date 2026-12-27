@@ -2,7 +2,7 @@ services:
   - type: web
     name: dhruv-rupapara-portfolio
     runtime: static
-    buildCommand: npm install && npm run build
+    buildCommand: npm install && RENDER=true npm run build && cp dist/client/_shell.html dist/client/index.html
     staticPublishPath: dist/client
     headers:
       - path: /*
