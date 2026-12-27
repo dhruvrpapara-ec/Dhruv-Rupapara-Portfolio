@@ -12,19 +12,19 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#080E1B] px-6 text-white">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <p className="font-mono-tech text-[#8BB5FF]">Error 404</p>
+        <h1 className="mt-3 text-6xl font-bold tracking-tight text-white">Page not found</h1>
+        <p className="mt-4 text-sm text-[#DCE7F8]/75">
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <div className="mt-6">
+        <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-[#245BCE] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#467FFF]"
           >
-            Go home
+            Return home
           </Link>
         </div>
       </div>
@@ -37,27 +37,28 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#080E1B] px-6 text-white">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+        <p className="font-mono-tech text-[#8BB5FF]">Application Error</p>
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
+          This page didn&apos;t load
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-3 text-sm text-[#DCE7F8]/75">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-[#245BCE] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#467FFF]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#467FFF]"
           >
             Go home
           </a>
@@ -72,21 +73,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dhruv Rupapara — Portfolio" },
-      { name: "description", content: "Portfolio of Dhruv Rupapara — Electronics & Communication Engineering undergraduate, leader at IEEE & NSS, CHARUSAT." },
-      { name: "author", content: "Dhruv Rupapara" },
-      { property: "og:title", content: "Dhruv Rupapara — Portfolio" },
-      { property: "og:description", content: "Leadership, engineering, and impact — the work of Dhruv Rupapara." },
+      { title: "Dhruv D. Rupapara | Leadership, Strategy, Technology & Portfolio" },
+      { name: "description", content: "Portfolio of Dhruv D. Rupapara — B.Tech Electronics & Communication Engineering undergraduate at CHARUSAT, Founding Chairperson of IEEE CASS, Chairperson of NSS Task Force, and aspiring management leader." },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "author", content: "Dhruv D. Rupapara" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:site_name", content: "Dhruv D. Rupapara — Portfolio" },
+      { property: "og:url", content: "https://portfolio.dhruvrupapara-ec.workers.dev/" },
+      { property: "og:title", content: "Dhruv D. Rupapara | Leadership, Strategy, Technology & Portfolio" },
+      { property: "og:description", content: "Building Ideas. Leading People. Creating Impact. Leadership, institutional development, engineering, and strategic execution." },
       { property: "og:image", content: "/hero-images/IMGS/DR-Logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Dhruv D. Rupapara | Leadership, Strategy, Technology & Portfolio" },
+      { name: "twitter:description", content: "Building Ideas. Leading People. Creating Impact. Leadership, institutional development, engineering, and strategic execution." },
       { name: "twitter:image", content: "/hero-images/IMGS/DR-Logo.png" },
     ],
     links: [
+      { rel: "canonical", href: "https://portfolio.dhruvrupapara-ec.workers.dev/" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" },
       { rel: "icon", href: "/hero-images/IMGS/DR-Logo.png" },
       { rel: "apple-touch-icon", href: "/hero-images/IMGS/DR-Logo.png" },
     ],
@@ -99,10 +107,50 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#website",
+        url: "https://portfolio.dhruvrupapara-ec.workers.dev/",
+        name: "Dhruv D. Rupapara — Portfolio",
+        publisher: { "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#person" },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#profile",
+        url: "https://portfolio.dhruvrupapara-ec.workers.dev/",
+        name: "Dhruv D. Rupapara | Leadership, Strategy, Technology & Portfolio",
+        isPartOf: { "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#website" },
+        mainEntity: { "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#person" },
+      },
+      {
+        "@type": "Person",
+        "@id": "https://portfolio.dhruvrupapara-ec.workers.dev/#person",
+        name: "Dhruv D. Rupapara",
+        alternateName: ["Dhruv Rupapara"],
+        url: "https://portfolio.dhruvrupapara-ec.workers.dev/",
+        email: "mailto:dhruvrupapara.ec@gmail.com",
+        jobTitle: "B.Tech ECE Student & Institutional Leader",
+        affiliation: {
+          "@type": "CollegeOrUniversity",
+          name: "Charotar University of Science and Technology (CHARUSAT)",
+          url: "https://www.charusat.ac.in/",
+        },
+        sameAs: ["https://linkedin.com/in/dhruv-rupapara"],
+      },
+    ],
+  };
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        />
       </head>
       <body>
         {children}

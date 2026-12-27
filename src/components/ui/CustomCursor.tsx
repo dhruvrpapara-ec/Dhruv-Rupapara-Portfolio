@@ -1,54 +1,87 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-export const CustomCursor = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  
-  const springConfig = { damping: 25, stiffness: 400, mass: 0.5 };
-  const cursorXSpring = useSpring(cursorX, springConfig);
-  const cursorYSpring = useSpring(cursorY, springConfig);
+export function CustomCursor() {
+  const [visible, setVisible] = useState(false);
+  const [mode, setMode] = useState<"default" | "interactive" | "project">("default");
+
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const smoothX = useSpring(x, { stiffness: 360, damping: 28, mass: 0.4 });
+  const smoothY = useSpring(y, { stiffness: 360, damping: 28, mass: 0.4 });
 
   useEffect(() => {
-    // Only show on desktop (coarse pointers like touch screens won't trigger this effectively, but we can explicitly check)
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
-    const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 16); // Center the 32px cursor
-      cursorY.set(e.clientY - 16);
-      if (!isVisible) setIsVisible(true);
-    };
-    
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      x.set(e.clientX);
+      y.set(e.clientY);
+      if (!visible) setVisible(true);
+      document.documentElement.classList.add("dr-custom-cursor");
 
-    window.addEventListener("mousemove", moveCursor);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-cursor="project"]')) {
+        setMode("project");
+      } else if (target?.closest("a, button, [role='button']")) {
+        setMode("interactive");
+      } else {
+        setMode("default");
+      }
+    };
+
+    const onLeave = () => {
+      setVisible(false);
+      document.documentElement.classList.remove("dr-custom-cursor");
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
+      document.documentElement.classList.remove("dr-custom-cursor");
     };
-  }, [cursorX, cursorY, isVisible]);
+  }, [x, y, visible]);
 
-  if (typeof window !== 'undefined' && window.matchMedia("(pointer: coarse)").matches) return null;
+  if (
+    typeof window !== "undefined" &&
+    (window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  ) {
+    return null;
+  }
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full border border-primary/50 pointer-events-none z-[9999] mix-blend-difference hidden md:block"
+      aria-hidden="true"
+      className="fixed left-0 top-0 z-[190] hidden md:grid place-items-center pointer-events-none rounded-full mix-blend-difference transition-[width,height,background-color] duration-200"
       style={{
-        x: cursorXSpring,
-        y: cursorYSpring,
-        opacity: isVisible ? 1 : 0,
+        x: smoothX,
+        y: smoothY,
+        translateX: "-50%",
+        translateY: "-50%",
+        opacity: visible ? 1 : 0,
+        width: mode === "project" ? 76 : mode === "interactive" ? 32 : 10,
+        height: mode === "project" ? 76 : mode === "interactive" ? 32 : 10,
+        backgroundColor: mode === "default" ? "#FFFFFF" : "rgba(255,255,255,0.14)",
+        border: mode === "default" ? "none" : "1px solid rgba(255,255,255,0.8)",
       }}
     >
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-primary rounded-full" />
+      {mode === "project" && (
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white">
+          View
+        </span>
+      )}
     </motion.div>
   );
-};
+}

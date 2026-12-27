@@ -1,122 +1,131 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Yatra+One&family=Shrikhand&family=Waiting+for+the+Sunrise&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #050505;
-  color: #E5E7EB;
-}
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Outfit", ui-serif, Georgia, serif;
-  --font-display: "Outfit", ui-serif, Georgia, serif;
-  --font-typewriter: "Waiting for the Sunrise", cursive;
-  --font-cursive: "Great Vibes", cursive;
-  --font-regional: "Yatra One", serif;
-  --font-gujarati: "Shrikhand", cursive;
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-hairline: var(--hairline);
-}
-
 :root {
-  --radius: 0.75rem;
-  --background: #050505;
-  --surface: #0F0A1F;
-  --foreground: #F3F4F6;
-  --ink: #FFFFFF;
-  --card: #09090b;
-  --card-foreground: #E5E7EB;
-  --popover: #09090b;
-  --popover-foreground: #E5E7EB;
-  --primary: #06B6D4;
-  --primary-foreground: #050505;
-  --secondary: #4C1D95;
-  --secondary-foreground: #F3F4F6;
-  --muted: #1F2937;
-  --muted-foreground: #9CA3AF;
-  --accent: #06B6D4;
-  --accent-foreground: #050505;
-  --border: #1F2937;
-  --hairline: #1F2937;
-  --input: #1F2937;
-  --ring: #06B6D4;
+  /* Core Brand Colour System */
+  --midnight: #080E1B;
+  --deep-navy: #101C32;
+  --navy-surface: #17243A;
+  --cobalt-blue: #245BCE;
+  --electric-blue: #467FFF;
+  --ice-blue: #8BB5FF;
+  --pale-blue: #DCE7F8;
+  --off-white: #F5F7FA;
+  --pure-white: #FFFFFF;
+  --charcoal-text: #172033;
+  --secondary-grey: #718096;
+
+  /* Semantic Borders & Surfaces */
+  --border-dark: rgba(220, 231, 248, 0.14);
+  --border-light: rgba(23, 32, 51, 0.12);
+
+  /* Typography */
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--midnight);
+    color: var(--pure-white);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  
-  /* Cinematic Film Grain Overlay */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    z-index: 9998;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.8;
+  ::selection {
+    background: var(--electric-blue);
+    color: var(--pure-white);
   }
-
-  ::selection { background: var(--color-accent); color: var(--color-accent-foreground); }
+  :focus-visible {
+    outline: 2px solid var(--electric-blue);
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
-  .font-typewriter { font-family: var(--font-typewriter); }
-  .text-balance { text-wrap: balance; }
-  .grain {
-    background-image: radial-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px);
-    background-size: 3px 3px;
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
   }
-  .hairline { border-color: var(--color-hairline); }
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .type-hero {
+    font-size: clamp(2.75rem, 6.4vw, 6.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .type-section {
+    font-size: clamp(2.1rem, 4.2vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .type-project {
+    font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  /* Restrained Underline Reveal */
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-underline:hover::after,
+  .nav-underline[aria-current="true"]::after {
+    transform: scaleX(1);
+  }
 
   @keyframes marquee {
     0% { transform: translateX(0%); }
     100% { transform: translateX(-50%); }
   }
   .animate-marquee {
-    animation: marquee 40s linear infinite;
+    animation: marquee 48s linear infinite;
   }
-  .animate-marquee:hover {
-    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Custom Cursor active state on desktop */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dr-custom-cursor,
+  .dr-custom-cursor a,
+  .dr-custom-cursor button {
+    cursor: none !important;
   }
 }
